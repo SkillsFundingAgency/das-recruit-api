@@ -111,7 +111,7 @@ public class VacancyController : Controller
     }
 
     [HttpPost, Route("closed")]
-    [ProducesResponseType(typeof(Vacancy), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<Vacancy>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IResult> GetManyClosedVacanciesByVacancyReferences(
         [FromServices] IVacancyRepository repository,
