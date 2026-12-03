@@ -54,7 +54,7 @@ public class WhenCreatingVacancyRejectedByEmployerNotifications: BaseFixture
         Server.DataContext.Setup(x => x.UserEntities).ReturnsDbSet([providerUser]);
         Server.DataContext.Setup(x => x.UserEmployerAccountEntities).ReturnsDbSet([]);
     
-        var templateHelper = new EmailTemplateHelper(new DevelopmentEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
+        var templateHelper = new EmailTemplateHelper(new ProductionEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
         
         // act
         var response = await Client.PostAsync(new PostVacanciesByIdCreateNotificationsApiRequest { Id = vacancy.Id }.PostUrl, null);
