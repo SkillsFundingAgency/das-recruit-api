@@ -474,7 +474,7 @@ public record GetVacanciesByVacancyReferenceClosedApiRequest(long VacancyReferen
     public string GetUrl => $"api/vacancies/{VacancyReference}/closed";
 }
 
-/// <summary>POST /api/vacancies/closed &#x2192; <see cref="Vacancy"/></summary>
+/// <summary>POST /api/vacancies/closed &#x2192; List&lt;<see cref="Vacancy"/>&gt;</summary>
 public class PostVacanciesClosedApiRequest(PostClosedVacanciesRequest postClosedVacanciesRequest) : IPostApiRequest
 {
     public string PostUrl => $"api/vacancies/closed";
