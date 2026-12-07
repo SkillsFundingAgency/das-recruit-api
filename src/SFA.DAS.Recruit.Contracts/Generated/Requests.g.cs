@@ -315,10 +315,10 @@ public record GetReportsQaByReportIdDataApiRequest(System.Guid ReportId) : IGetA
     public string GetUrl => $"api/reports/qa/{ReportId}/data";
 }
 
-/// <summary>GET /api/reports/application-review/{reportId} &#x2192; <see cref="GetApplicationReviewReportResponse"/></summary>
-public record GetReportsApplicationReviewByReportIdApiRequest(System.Guid ReportId) : IGetApiRequest
+/// <summary>GET /api/reports/application-review/{reportId}/data &#x2192; <see cref="GetApplicationReviewReportResponse"/></summary>
+public record GetReportsApplicationReviewByReportIdDataApiRequest(System.Guid ReportId) : IGetApiRequest
 {
-    public string GetUrl => $"api/reports/application-review/{ReportId}";
+    public string GetUrl => $"api/reports/application-review/{ReportId}/data";
 }
 
 /// <summary>GET /api/reports/{reportId}/data &#x2192; <see cref="GetQaReportResponse"/></summary>

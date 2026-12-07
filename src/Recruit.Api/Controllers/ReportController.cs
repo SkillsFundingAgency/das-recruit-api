@@ -87,7 +87,7 @@ public class ReportController(ILogger<ReportController> logger, IBlobStorageServ
     
     
     [HttpGet]
-    [Route("application-review/{reportId:guid}")]
+    [Route("application-review/{reportId:guid}/data")]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -132,7 +132,7 @@ public class ReportController(ILogger<ReportController> logger, IBlobStorageServ
         }
     }
 
-    [Obsolete("Use /application-review/{reportId:guid} or /qa/{reportId:guid}/data")]
+    [Obsolete("Use /application-review/{reportId:guid}/data or /qa/{reportId:guid}/data")]
     [HttpGet]
     [Route("{reportId:guid}/data")]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]

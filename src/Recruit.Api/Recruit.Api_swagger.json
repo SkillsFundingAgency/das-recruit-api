@@ -3541,7 +3541,7 @@
         }
       }
     },
-    "/api/reports/application-review/{reportId}": {
+    "/api/reports/application-review/{reportId}/data": {
       "get": {
         "tags": [
           "Report"
