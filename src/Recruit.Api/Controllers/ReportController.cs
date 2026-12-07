@@ -45,7 +45,94 @@ public class ReportController(ILogger<ReportController> logger, IBlobStorageServ
             return Results.Problem(statusCode: (int)HttpStatusCode.InternalServerError);
         }
     }
+    
+    [HttpGet]
+    [Route("qa/{reportId:guid}/data")]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(GetQaReportResponse), StatusCodes.Status200OK)]
+    public async Task<IResult> GetQaReportData(
+        [FromServices] IReportRepository reportRepository,
+        [FromRoute, Required] Guid reportId,
+        CancellationToken token = default)
+    {
+        try
+        {
+            logger.LogInformation("Recruit API: Received request to get report data for report Id: {ReportId}", reportId);
 
+            var reportEntity = await reportRepository.GetOneAsync(reportId, token);
+            if (reportEntity == null)
+            {
+                return TypedResults.NotFound();
+            }
+
+            
+            // Fallback: report predates blob storage — generate on the fly
+            if (reportEntity.Type != ReportType.QaApplications)
+            {
+                return TypedResults.BadRequest(
+                    "Incorrect report data for report type. Expected QA but was application-review");
+            }
+                
+            var qaReports = await reportRepository.GenerateQa(reportId, token);
+            return TypedResults.Ok(qaReports.ToGetQaResponse());
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, "Unable to get report data : An error occurred");
+            return Results.Problem(statusCode: (int)HttpStatusCode.InternalServerError);
+        }
+    }
+    
+    
+    [HttpGet]
+    [Route("application-review/{reportId:guid}")]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(GetApplicationReviewReportResponse), StatusCodes.Status200OK)]
+    public async Task<IResult> GetApplicationReviewData(
+        [FromServices] IReportRepository reportRepository,
+        [FromRoute, Required] Guid reportId,
+        CancellationToken token = default)
+    {
+        try
+        {
+            logger.LogInformation("Recruit API: Received request to get report data for report Id: {ReportId}", reportId);
+
+            var reportEntity = await reportRepository.GetOneAsync(reportId, token);
+            if (reportEntity == null) return TypedResults.NotFound();
+
+            if (reportEntity.BlobStorageId.HasValue)
+            {
+                if (reportEntity.Type == ReportType.QaApplications)
+                {
+                    return TypedResults.BadRequest("Incorrect report data for report type. Expected application-review but was QA");
+                }
+                await reportRepository.IncrementReportDownloadCountAsync(reportId, token);
+                var json = await blobStorageService.DownloadAsync(reportEntity.BlobStorageId.Value, token);
+                using var doc = JsonDocument.Parse(json);
+                if (doc.RootElement.TryGetProperty("reports", out _))
+                {
+                    var summaryResponse = JsonSerializer.Deserialize<GetApplicationSummaryReportResponse>(json, JsonConfig.Options);
+                    return TypedResults.Ok(summaryResponse);
+                }
+                var response = JsonSerializer.Deserialize<GetApplicationReviewReportResponse>(json, JsonConfig.Options);
+                return TypedResults.Ok(response);
+            }
+
+            var reports = await reportRepository.Generate(reportId, token);
+            return TypedResults.Ok(reports.ToGetResponse());
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, "Unable to get report data : An error occurred");
+            return Results.Problem(statusCode: (int)HttpStatusCode.InternalServerError);
+        }
+    }
+
+    [Obsolete("Use /application-review/{reportId:guid} or /qa/{reportId:guid}/data")]
     [HttpGet]
     [Route("{reportId:guid}/data")]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]

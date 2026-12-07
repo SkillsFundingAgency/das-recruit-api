@@ -309,6 +309,18 @@ public record GetReportsByReportIdApiRequest(System.Guid ReportId) : IGetApiRequ
     public string GetUrl => $"api/reports/{ReportId}";
 }
 
+/// <summary>GET /api/reports/qa/{reportId}/data &#x2192; <see cref="GetQaReportResponse"/></summary>
+public record GetReportsQaByReportIdDataApiRequest(System.Guid ReportId) : IGetApiRequest
+{
+    public string GetUrl => $"api/reports/qa/{ReportId}/data";
+}
+
+/// <summary>GET /api/reports/application-review/{reportId} &#x2192; <see cref="GetApplicationReviewReportResponse"/></summary>
+public record GetReportsApplicationReviewByReportIdApiRequest(System.Guid ReportId) : IGetApiRequest
+{
+    public string GetUrl => $"api/reports/application-review/{ReportId}";
+}
+
 /// <summary>GET /api/reports/{reportId}/data &#x2192; <see cref="GetQaReportResponse"/></summary>
 public record GetReportsByReportIdDataApiRequest(System.Guid ReportId) : IGetApiRequest
 {
