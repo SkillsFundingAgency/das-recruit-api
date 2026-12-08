@@ -10204,14 +10204,12 @@
         "type": "object",
         "properties": {
           "vacancyReference": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/VacancyReference"
-              }
-            ]
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
           },
           "vacancyTitle": {
             "type": "string"
@@ -11590,9 +11588,6 @@
         },
         "additionalProperties": false
       },
-      "VacancyReference": {
-        "type": "string"
-      },
       "VacancyReview": {
         "required": [
           "vacancyReference",
@@ -11613,7 +11608,9 @@
             "format": "uuid"
           },
           "vacancyReference": {
-            "$ref": "#/components/schemas/VacancyReference"
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": "integer",
+            "format": "int64"
           },
           "vacancyTitle": {
             "type": "string"

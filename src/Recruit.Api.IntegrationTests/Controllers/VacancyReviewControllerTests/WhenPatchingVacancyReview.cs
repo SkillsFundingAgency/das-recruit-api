@@ -73,7 +73,7 @@ public class WhenPatchingVacancyReview: MsSqlBaseFixture
     [Test]
     public async Task Then_The_VacancyReview_Is_Patched()
     {
-        // arrange - some gymnastics because the mock isn't stateful or a proper DbSet
+        // arrange
         var vacancy = await DbData.Create<VacancyEntity>();
         var items = await DbData.CreateMany<VacancyReviewEntity>(10, x => x.ForEach(vr =>
         {

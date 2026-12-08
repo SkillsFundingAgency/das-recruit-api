@@ -8,7 +8,7 @@ namespace SFA.DAS.Recruit.Api.Models.Requests.VacancyReview;
 public class PutVacancyReviewRequest
 {
     [Required]
-    public required VacancyReference? VacancyReference { get; init; }
+    public required long? VacancyReference { get; init; }
     public required string VacancyTitle { get; init; }
     public required DateTime? CreatedDate { get; init; }
     public required DateTime? SlaDeadLine { get; init; }

@@ -2723,7 +2723,7 @@ namespace SFA.DAS.Recruit.Contracts.ApiResponses
     {
         [System.Text.Json.Serialization.JsonPropertyName("vacancyReference")]
         [Newtonsoft.Json.JsonProperty("vacancyReference", Required = Newtonsoft.Json.Required.AllowNull)]
-        public string? VacancyReference { get; set; } = default!;
+        public long? VacancyReference { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("vacancyTitle")]
         [Newtonsoft.Json.JsonProperty("vacancyTitle", Required = Newtonsoft.Json.Required.Always)]
@@ -3930,7 +3930,7 @@ namespace SFA.DAS.Recruit.Contracts.ApiResponses
 
         [System.Text.Json.Serialization.JsonPropertyName("vacancyReference")]
         [Newtonsoft.Json.JsonProperty("vacancyReference", Required = Newtonsoft.Json.Required.Always)]
-        public string VacancyReference { get; set; } = default!;
+        public long VacancyReference { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("vacancyTitle")]
         [Newtonsoft.Json.JsonProperty("vacancyTitle", Required = Newtonsoft.Json.Required.Always)]
