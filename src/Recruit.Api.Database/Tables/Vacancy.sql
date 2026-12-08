@@ -114,5 +114,10 @@ CREATE TABLE dbo.[Vacancy] (
     INDEX [IX_Vacancy_Report_Provider] NONCLUSTERED([Ukprn], [Status]) INCLUDE ([Title], [EmployerName], [ApprenticeshipType], [EmployerLocationOption], [ProgrammeId], [TrainingProvider_Name], [ClosingDate], [VacancyReference]) WHERE Status IN ('Live','Closed') AND OwnerType = 'Provider' AND DeletedDate IS null,
     
     INDEX [IX_Vacancy_List_Provider] NONCLUSTERED([DeletedDate], [OwnerType], [Ukprn], [Status]) INCLUDE ([ApplicationMethod], [ApprenticeshipType], [ClosingDate], [ClosedDate], [CreatedDate], [HasSubmittedAdditionalQuestions], [LegalEntityName], [Title], [TransferInfo], [VacancyReference]) Where OwnerType = 'Provider' AND DeletedDate IS null,
-    INDEX [IX_Vacancy_List_Employer] NONCLUSTERED([DeletedDate], [OwnerType], [AccountId], [Status]) INCLUDE ([ApplicationMethod], [ApprenticeshipType], [ClosingDate], [ClosedDate], [CreatedDate], [HasSubmittedAdditionalQuestions], [LegalEntityName], [Title], [TransferInfo], [VacancyReference]) Where OwnerType = 'Employer' AND DeletedDate IS null
+    INDEX [IX_Vacancy_List_Employer] NONCLUSTERED([DeletedDate], [OwnerType], [AccountId], [Status]) INCLUDE ([ApplicationMethod], [ApprenticeshipType], [ClosingDate], [ClosedDate], [CreatedDate], [HasSubmittedAdditionalQuestions], [LegalEntityName], [Title], [TransferInfo], [VacancyReference]) Where OwnerType = 'Employer' AND DeletedDate IS null,
+
+    -- Background jobs for close/archive/delete stale vacancies
+    INDEX [IX_Vacancy_DeletedDate_Status_ClosedDate] NONCLUSTERED([DeletedDate], [Status], [ClosedDate]) INCLUDE ([VacancyReference], [ClosingDate], [CreatedDate]),
+    -- Transfer info lookups by account
+    INDEX [IX_Vacancy_AccountId_DeletedDate_OwnerType_TransferInfo] NONCLUSTERED([AccountId], [DeletedDate], [OwnerType], [TransferInfo])
     )
