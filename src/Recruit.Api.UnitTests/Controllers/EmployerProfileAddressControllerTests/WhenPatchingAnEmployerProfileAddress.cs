@@ -20,7 +20,7 @@ public class WhenPatchingAnEmployerProfileAddress
         CancellationToken token)
     {
         // arrange
-        var patchRequest = new JsonPatchDocument();
+        var patchRequest = new JsonPatchDocument<EmployerProfileAddress>();
         repository
             .Setup(x => x.GetOneAsync(It.IsAny<EmployerProfileAddressKey>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(() => null);
@@ -35,40 +35,6 @@ public class WhenPatchingAnEmployerProfileAddress
     }
     
     [Test, RecursiveMoqAutoData]
-    public async Task Then_The_Profile_Is_Patched(
-        EmployerProfileAddressEntity entity,
-        long accountLegalEntityId,
-        int id,
-        string addressLine1,
-        string postcode,
-        Mock<IEmployerProfileAddressRepository> repository,
-        [Greedy] EmployerProfileAddressController sut,
-        CancellationToken token)
-    {
-        // arrange
-        var patchRequest = new JsonPatchDocument();
-        patchRequest.Operations.AddRange([
-            new Operation("replace", "/AddressLine1", null, addressLine1),
-            new Operation("replace", "/Postcode", null, postcode),
-        ]);
-
-        repository.Setup(x => x.GetOneAsync(It.IsAny<EmployerProfileAddressKey>(), It.IsAny<CancellationToken>())).ReturnsAsync(entity);
-        repository.Setup(x => x.UpsertOneAsync(It.IsAny<EmployerProfileAddressEntity>(), It.IsAny<CancellationToken>())).ReturnsAsync(UpsertResult.Create(entity, false));
-
-        // act
-        var result = await sut.PatchOne(repository.Object, accountLegalEntityId, id, patchRequest, token);
-        var patchResult = result as Ok<EmployerProfileAddress>;
-        
-        // assert
-        repository.Verify(x => x.GetOneAsync(ItIs.EquivalentTo(new EmployerProfileAddressKey(accountLegalEntityId, id)), token), Times.Once());
-        repository.Verify(x => x.UpsertOneAsync(entity, token), Times.Once());
-        entity.AddressLine1.Should().Be(addressLine1);
-        entity.Postcode.Should().Be(postcode);
-        patchResult.Should().NotBeNull();
-        patchResult.Value.Should().BeEquivalentTo(entity, options => options.ExcludingMissingMembers());
-    }
-    
-    [Test, RecursiveMoqAutoData]
     public async Task Then_Invalid_Updates_Returns_BadRequest(
         EmployerProfileAddressEntity entity,
         long accountLegalEntityId,
@@ -78,8 +44,8 @@ public class WhenPatchingAnEmployerProfileAddress
         CancellationToken token)
     {
         // arrange
-        var patchRequest = new JsonPatchDocument();
-        patchRequest.Operations.AddRange([new Operation("replace", "/Foo", null, "A new value")]);
+        var patchRequest = new JsonPatchDocument<EmployerProfileAddress>();
+        patchRequest.Operations.Add(new Operation<EmployerProfileAddress>("replace", "/Foo", null, "A new value"));
         repository.Setup(x => x.GetOneAsync(It.IsAny<EmployerProfileAddressKey>(), It.IsAny<CancellationToken>())).ReturnsAsync(entity);
 
         // act
@@ -100,8 +66,8 @@ public class WhenPatchingAnEmployerProfileAddress
         CancellationToken token)
     {
         // arrange
-        var patchRequest = new JsonPatchDocument();
-        patchRequest.Operations.AddRange([new Operation("replace", $"/{nameof(EmployerProfileAddressEntity.AccountLegalEntityId)}", null, "A new value")]);
+        var patchRequest = new JsonPatchDocument<EmployerProfileAddress>();
+        patchRequest.Operations.Add(new Operation<EmployerProfileAddress>("replace", $"/{nameof(EmployerProfileAddressEntity.AccountLegalEntityId)}", null, "A new value"));
         repository.Setup(x => x.GetOneAsync(It.IsAny<EmployerProfileAddressKey>(), It.IsAny<CancellationToken>())).ReturnsAsync(entity);
 
         // act

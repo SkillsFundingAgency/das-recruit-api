@@ -1709,7 +1709,8 @@
               }
             }
           }
-        }
+        },
+        "x-patch-document-type": "EmployerProfileAddress"
       },
       "delete": {
         "tags": [
@@ -2100,7 +2101,8 @@
               }
             }
           }
-        }
+        },
+        "x-patch-document-type": "EmployerProfile"
       },
       "delete": {
         "tags": [

@@ -11,16 +11,13 @@ using SFA.DAS.Recruit.Contracts.ApiRequests;
 
 namespace SFA.DAS.Recruit.Api.IntegrationTests.Controllers.VacancyReviewControllerTests;
 
-public class WhenPatchingVacancyReview: BaseFixture
+public class WhenPatchingVacancyReview: MsSqlBaseFixture
 {
     [Test]
     public async Task Then_The_VacancyReview_Is_NotFound()
     {
         // arrange
-        Server.DataContext
-            .Setup(x => x.VacancyReviewEntities)
-            .ReturnsDbSet(Fixture.CreateMany<VacancyReviewEntity>(10).ToList());
-
+        await DbData.CreateMany<VacancyReviewEntity>(10);
         var patchDocument = new JsonPatchDocument<VacancyReview>();
         patchDocument.Add(x => x.ManualOutcome, ManualQaOutcome.Approved);
         
@@ -35,19 +32,16 @@ public class WhenPatchingVacancyReview: BaseFixture
     public async Task Patching_VacancyReference_Returns_BadRequest()
     {
         // arrange
-        var items = Fixture.CreateMany<VacancyReviewEntity>(10).ToList();
-        Server.DataContext
-            .Setup(x => x.VacancyReviewEntities)
-            .ReturnsDbSet(items);
-
+        var vacancy = await DbData.Create<VacancyEntity>();
+        var items = await DbData.CreateMany<VacancyReviewEntity>(10, x => x.ForEach(vr => vr.VacancyReference = vacancy.VacancyReference!.Value));
+        
         var patchDocument = new JsonPatchDocument<VacancyReview>();
         patchDocument.Add(x => x.VacancyReference, new VacancyReference(123));
         
         // act
         var response = await Client.PatchAsJsonAsync(new PatchVacancyreviewsByIdApiRequest { Id = items[1].Id }.PatchUrl, patchDocument);
         var errors = await response.Content.ReadAsAsync<ValidationProblemDetails>();
-
-
+    
         // assert
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         errors.Should().NotBeNull();
@@ -59,18 +53,16 @@ public class WhenPatchingVacancyReview: BaseFixture
     public async Task Patching_CreatedDate_Returns_BadRequest()
     {
         // arrange
-        var items = Fixture.CreateMany<VacancyReviewEntity>(10).ToList();
-        Server.DataContext
-            .Setup(x => x.VacancyReviewEntities)
-            .ReturnsDbSet(items);
-
+        var vacancy = await DbData.Create<VacancyEntity>();
+        var items = await DbData.CreateMany<VacancyReviewEntity>(10, x => x.ForEach(vr => vr.VacancyReference = vacancy.VacancyReference!.Value));
+    
         var patchDocument = new JsonPatchDocument<VacancyReview>();
         patchDocument.Add(x => x.CreatedDate, DateTime.Now);
         
         // act
         var response = await Client.PatchAsJsonAsync(new PatchVacancyreviewsByIdApiRequest { Id = items[1].Id }.PatchUrl, patchDocument);
         var errors = await response.Content.ReadAsAsync<ValidationProblemDetails>();
-
+    
         // assert
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         errors.Should().NotBeNull();
@@ -82,32 +74,26 @@ public class WhenPatchingVacancyReview: BaseFixture
     public async Task Then_The_VacancyReview_Is_Patched()
     {
         // arrange - some gymnastics because the mock isn't stateful or a proper DbSet
-        var items = Fixture.CreateMany<VacancyReviewEntity>(10).ToList();
-        foreach (var item in items)
+        var vacancy = await DbData.Create<VacancyEntity>();
+        var items = await DbData.CreateMany<VacancyReviewEntity>(10, x => x.ForEach(vr =>
         {
-            item.AutomatedQaOutcomeIndicators = "[]";
-            item.ManualQaEditFieldIndicators = null;
-        }
+            vr.VacancyReference = vacancy.VacancyReference!.Value;
+            vr.AutomatedQaOutcomeIndicators = "[]";
+            vr.ManualQaEditFieldIndicators = null;
+        }));
         
-        var itemsClone = items.JsonClone();
-        var targetItem = itemsClone[4].JsonClone();
-        var updatedItem = items[4];
+        var expected = items[new Random().Next(items.Count)];
         
-        Server.DataContext
-            .SetupSequence(x => x.VacancyReviewEntities)
-            .ReturnsDbSet(items)
-            .ReturnsDbSet(itemsClone);
-
         var patchDocument = new JsonPatchDocument<VacancyReview>();
         patchDocument.Add(x => x.ManualOutcome, ManualQaOutcome.Approved);
         
         // act
-        var response = await Client.PatchAsJsonAsync(new PatchVacancyreviewsByIdApiRequest { Id = targetItem.Id }.PatchUrl, patchDocument);
-
+        var response = await Client.PatchAsJsonAsync(new PatchVacancyreviewsByIdApiRequest { Id = expected.Id }.PatchUrl, patchDocument);
+    
         // assert
         response.StatusCode.Should().Be(HttpStatusCode.OK);
-        
-        Server.DataContext.Verify(x => x.SetValues(ItIs.EquivalentTo(targetItem), ItIs.EquivalentTo(updatedItem)), Times.Once());
-        Server.DataContext.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+        var patchedVacancy = await DbData.Get<VacancyReviewEntity>(expected.Id);
+        patchedVacancy.Should().NotBeNull();
+        patchedVacancy.ManualOutcome.Should().Be(ManualQaOutcome.Approved);
     }
 }

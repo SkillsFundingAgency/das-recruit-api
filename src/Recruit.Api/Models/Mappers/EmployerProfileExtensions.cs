@@ -68,4 +68,18 @@ internal static class EmployerProfileExtensions
             TradingName = request.TradingName,
         };
     }
+    
+    public static EmployerProfileEntity ToEntity(this EmployerProfile? source)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+
+        return new EmployerProfileEntity 
+        {
+            AccountLegalEntityId = source.AccountLegalEntityId,
+            AccountId = source.AccountId,
+            AboutOrganisation = source.AboutOrganisation,
+            TradingName = source.TradingName,
+            Addresses = source.Addresses.Select(x => x.ToEntity(source.AccountLegalEntityId)).ToList(),
+        };
+    }
 }
