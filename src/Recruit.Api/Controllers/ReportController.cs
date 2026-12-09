@@ -112,12 +112,6 @@ public class ReportController(ILogger<ReportController> logger, IBlobStorageServ
                 }
                 await reportRepository.IncrementReportDownloadCountAsync(reportId, token);
                 var json = await blobStorageService.DownloadAsync(reportEntity.BlobStorageId.Value, token);
-                using var doc = JsonDocument.Parse(json);
-                if (doc.RootElement.TryGetProperty("reports", out _))
-                {
-                    var summaryResponse = JsonSerializer.Deserialize<GetApplicationSummaryReportResponse>(json, JsonConfig.Options);
-                    return TypedResults.Ok(summaryResponse);
-                }
                 var response = JsonSerializer.Deserialize<GetApplicationReviewReportResponse>(json, JsonConfig.Options);
                 return TypedResults.Ok(response);
             }
