@@ -44,7 +44,7 @@ public class WhenCreatingVacancyReferredByQaNotifications: BaseFixture
         vacancy.AccountId = accountId;
         vacancy.OwnerType = OwnerType.Provider;
         vacancy.EmployerLocationOption = AvailableWhere.AcrossEngland;
-        var templateHelper = new EmailTemplateHelper(new DevelopmentEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
+        var templateHelper = new EmailTemplateHelper(new ProductionEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
         providerUser.UserType = UserType.Provider;
         providerUser.Ukprn = vacancy.Ukprn;
         providerUser.LastSignedInDate = DateTime.UtcNow.AddMinutes(-1);
@@ -89,7 +89,7 @@ public class WhenCreatingVacancyReferredByQaNotifications: BaseFixture
         vacancy.AccountId = accountId;
         vacancy.OwnerType = OwnerType.Employer;
         vacancy.EmployerLocationOption = AvailableWhere.AcrossEngland;
-        var templateHelper = new EmailTemplateHelper(new DevelopmentEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
+        var templateHelper = new EmailTemplateHelper(new ProductionEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
         employerUser.UserType = UserType.Employer;
         employerUser.LastSignedInDate = DateTime.UtcNow.AddMinutes(-1);
         employerUser.InitEmailPref(NotificationTypes.VacancyApprovedOrRejected, NotificationScope.OrganisationVacancies, NotificationFrequency.Immediately);

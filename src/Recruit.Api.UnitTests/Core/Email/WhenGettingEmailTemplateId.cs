@@ -38,38 +38,4 @@ public class WhenGettingEmailTemplateId
         result.Should().Be(expectedGuid);
 
     }
-    
-    public static readonly object[] DevelopmentTestCases =
-    [
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ApplicationSharedWithEmployer, new Guid("f6fc57e6-7318-473d-8cb5-ca653035391a") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ApplicationSubmittedToEmployerDaily, new Guid("b793a50f-49f0-4b3f-a4c3-46a8f857e48c") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ApplicationSubmittedToEmployerImmediate, new  Guid("8aedd294-fd12-4b77-b4b8-2066744e1fdc") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ApplicationSubmittedToEmployerWeekly, new Guid("520a434a-2203-49f6-a15a-9e9d1c58c18f") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ApplicationSubmittedToProviderDaily, new Guid("f4975bd2-ec66-4f84-a7a6-9693a4f13da3") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ApplicationSubmittedToProviderImmediate, new Guid("d9b4b7f3-59ce-46d2-b477-f283f5ab3084") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ApplicationSubmittedToProviderWeekly, new Guid("95cc2775-b6f2-4824-a4d9-c394fe0e7aff") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.EmployerVacancyApprovedByDfe, new Guid("9a45ff1d-769d-4be2-96fb-dcf605e0108f") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.EmployerVacancyRejectedByDfe, new Guid("5869140a-2a76-4a7c-b4b9-083d2afc5aa5") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ProviderAttachedToVacancy, new Guid("b00a94c3-4b6e-48df-b28b-a768600fe7a5") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ProviderVacancyApprovedByDfe, new Guid("48c9ab9e-5b13-4843-b4d5-ee1caa46cc64") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ProviderVacancyApprovedByEmployer, new Guid("c445095e-e659-499b-b2ab-81e321a9b591") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ProviderVacancyRejectedByDfe, new Guid("048d93c9-4371-45a3-96c4-3f93241a5908") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ProviderVacancyRejectedByEmployer, new Guid("6e663255-c59d-4964-bcbe-b5881a14c530") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.ProviderVacancySentForEmployerReview, new Guid("83f6cede-31c3-4dc9-b2ec-922856ba9bdc") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.SharedApplicationReviewedByEmployer, new Guid("feb4191d-a373-4040-9bc6-93c09d8039b5") },
-        new object[] { (DevelopmentEmailTemplateIds x) => x.VacancyWithdrawnByQa, new Guid("7e49460e-14fb-401d-981d-b0dd9510fd5e") }
-    ];
-    
-    [TestCaseSource(nameof(DevelopmentTestCases))]
-    public void Then_The_Development_Template_Ids_Are_Correct(Func<DevelopmentEmailTemplateIds, Guid> func, Guid expectedGuid)
-    {
-        // arrange
-        var sut = new DevelopmentEmailTemplateIds();
-
-        // act
-        var result = func(sut);
-
-        // assert
-        result.Should().Be(expectedGuid);
-    }
 }

@@ -12,7 +12,7 @@ namespace SFA.DAS.Recruit.Api.IntegrationTests.Controllers.NotificationControlle
 
 public class WhenCreatingVacancyApprovedByQaNotifications: BaseFixture
 {
-    private readonly EmailTemplateHelper _templateHelper = new (new DevelopmentEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
+    private readonly EmailTemplateHelper _templateHelper = new (new ProductionEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
 
     private static void ConvertToProviderUser(UserEntity user, VacancyEntity vacancy)
     {
