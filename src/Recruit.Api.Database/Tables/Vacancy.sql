@@ -100,13 +100,15 @@ CREATE TABLE dbo.[Vacancy] (
     INDEX [IX_Vacancy_Ukprn_ClosureReason_OwnerType_ClosedDate_Status] NONCLUSTERED([Ukprn], [ClosureReason], [OwnerType], [ClosedDate],[Status]) INCLUDE([VacancyReference], [Title], [AccountId],[TransferInfo]) WHERE OwnerType = 'Provider' AND DeletedDate IS null,
     
     
-    INDEX [IX_Vacancy_Ukprn_Owner] NONCLUSTERED(Ukprn, OwnerType) INCLUDE([Id], [Title], [VacancyReference], [ClosingDate], [ClosedDate], [ApplicationMethod], [ApprenticeshipType], [CreatedDate], [LegalEntityName], [TransferInfo], [HasSubmittedAdditionalQuestions], [Status])  WHERE OwnerType = 'Provider' AND DeletedDate IS null,
+    -- Provider vacancy list
+    INDEX [IX_Vacancy_Ukprn_CreatedDate_Provider_NotDeleted] NONCLUSTERED(Ukprn, CreatedDate DESC) INCLUDE([OwnerType], [Status], [Title], [VacancyReference], [ClosingDate], [ClosedDate], [ApplicationMethod], [ApprenticeshipType], [LegalEntityName], [TransferInfo], [HasSubmittedAdditionalQuestions], [SourceOrigin]) WHERE OwnerType = 'Provider' AND DeletedDate IS null,
     INDEX [IX_Vacancy_Account_Owner] NONCLUSTERED(AccountId, OwnerType) INCLUDE([Id], [Title], [VacancyReference], [ClosingDate], [ClosedDate], [ApplicationMethod], [ApprenticeshipType], [CreatedDate], [LegalEntityName], [TransferInfo], [HasSubmittedAdditionalQuestions], [Status], [Ukprn])  WHERE OwnerType = 'Employer' AND DeletedDate IS null,
     
     INDEX [IX_Vacancy_AccountId_OwnerType_Status_CreatedDate] NONCLUSTERED(AccountId, OwnerType, Status, CreatedDate DESC) INCLUDE([Id], [Title], [VacancyReference], [ClosingDate], [ApplicationMethod], [ApprenticeshipType], [LegalEntityName], [TransferInfo], [HasSubmittedAdditionalQuestions],[Ukprn]),
     INDEX [IX_Vacancy_Ukprn_OwnerType_Status_CreatedDate] NONCLUSTERED(Ukprn, OwnerType, Status, CreatedDate DESC) INCLUDE([Id], [Title], [VacancyReference], [ClosingDate], [ApplicationMethod], [ApprenticeshipType], [LegalEntityName], [TransferInfo], [HasSubmittedAdditionalQuestions]),
     
-    INDEX [IX_Vacancy_Employer] NONCLUSTERED(AccountId, CreatedDate DESC) INCLUDE([Id], [Title], [VacancyReference], [ClosingDate], [ClosedDate], [ApplicationMethod], [ApprenticeshipType],  [LegalEntityName], [TransferInfo], [HasSubmittedAdditionalQuestions], [Status], [OwnerType],[Ukprn]) WHERE OwnerType = 'Employer' AND DeletedDate IS null,
+    -- Employer vacancy list: not filtered on OwnerType as the 'All' filter also returns provider vacancies in Review
+    INDEX [IX_Vacancy_AccountId_CreatedDate_NotDeleted] NONCLUSTERED(AccountId, CreatedDate DESC) INCLUDE([OwnerType], [Status], [Title], [VacancyReference], [ClosingDate], [ClosedDate], [ApplicationMethod], [ApprenticeshipType], [LegalEntityName], [TransferInfo], [HasSubmittedAdditionalQuestions], [Ukprn], [SourceOrigin]) WHERE DeletedDate IS null,
     INDEX [IX_Vacancy_ProviderReview] NONCLUSTERED(AccountId, CreatedDate DESC)  INCLUDE([Id], [Title], [VacancyReference], [ClosingDate], [ClosedDate], [ApplicationMethod], [ApprenticeshipType],  [LegalEntityName], [TransferInfo], [HasSubmittedAdditionalQuestions], [Status], [OwnerType],[Ukprn]) WHERE OwnerType = 'Provider' AND Status = 'Review' AND DeletedDate IS null,
     
     INDEX [IX_Vacancy_Search_Provider] NONCLUSTERED([OwnerType], [Ukprn], [Status]) INCLUDE ([LegalEntityName], [Title], [VacancyReference]),
@@ -117,7 +119,7 @@ CREATE TABLE dbo.[Vacancy] (
     INDEX [IX_Vacancy_List_Employer] NONCLUSTERED([DeletedDate], [OwnerType], [AccountId], [Status]) INCLUDE ([ApplicationMethod], [ApprenticeshipType], [ClosingDate], [ClosedDate], [CreatedDate], [HasSubmittedAdditionalQuestions], [LegalEntityName], [Title], [TransferInfo], [VacancyReference]) Where OwnerType = 'Employer' AND DeletedDate IS null,
 
     -- Background jobs for close/archive/delete stale vacancies
-    INDEX [IX_Vacancy_DeletedDate_Status_ClosedDate] NONCLUSTERED([DeletedDate], [Status], [ClosedDate]) INCLUDE ([VacancyReference], [ClosingDate], [CreatedDate]),
+    INDEX [IX_Vacancy_DeletedDate_Status_ClosedDate] NONCLUSTERED([DeletedDate], [Status], [ClosedDate]) INCLUDE ([VacancyReference], [ClosingDate], [CreatedDate], [OwnerType]),
     -- Transfer info lookups by account
-    INDEX [IX_Vacancy_AccountId_DeletedDate_OwnerType_TransferInfo] NONCLUSTERED([AccountId], [DeletedDate], [OwnerType], [TransferInfo])
+    INDEX [IX_Vacancy_AccountId_OwnerType_Status_Transfer] NONCLUSTERED([AccountId], [OwnerType], [Status]) INCLUDE ([TransferInfo], [Ukprn]) WHERE TransferInfo IS NOT null AND DeletedDate IS null
     )

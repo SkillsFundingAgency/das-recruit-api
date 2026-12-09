@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using SFA.DAS.Recruit.Api.Data.Models;
 using SFA.DAS.Recruit.Api.Domain.Entities;
@@ -214,7 +215,7 @@ internal class ApplicationReviewRepository(IRecruitDataContext recruitDataContex
                 appReview.DateSharedWithEmployer != null &&
                 appReview.WithdrawnDate == null);
 
-        return await query.ToListAsync(token);
+        return await query.Select(ApplicationReviewStatsProjection).ToListAsync(token);
     }
 
     public async Task<List<ApplicationReviewEntity>> GetAllByIdAsync(List<Guid> ids, CancellationToken token = default)
@@ -268,7 +269,7 @@ internal class ApplicationReviewRepository(IRecruitDataContext recruitDataContex
                 appReview.Status == ApplicationReviewStatus.Shared &&
                 appReview.WithdrawnDate == null);
 
-        return await query.ToListAsync(token);
+        return await query.Select(ApplicationReviewStatsProjection).ToListAsync(token);
     }
 
     public async Task<PaginatedList<ApplicationReviewEntity>> GetPagedByUkprnAndStatusAsync(int ukprn,
@@ -409,6 +410,7 @@ internal class ApplicationReviewRepository(IRecruitDataContext recruitDataContex
                 vacancy => vacancy.VacancyReference,
                 (appReview, _) => appReview
             )
+            .Select(ApplicationReviewStatsProjection)
             .ToListAsync(token);
     }
 
@@ -429,6 +431,7 @@ internal class ApplicationReviewRepository(IRecruitDataContext recruitDataContex
                 vacancy => vacancy.VacancyReference,
                 (appReview, _) => appReview
             )
+            .Select(ApplicationReviewStatsProjection)
             .ToListAsync(token);
     }
 
@@ -449,4 +452,12 @@ internal class ApplicationReviewRepository(IRecruitDataContext recruitDataContex
             .AsNoTracking()
             .ToListAsync(token);
     }
+    
+    private static readonly Expression<Func<ApplicationReviewEntity, ApplicationReviewEntity>> ApplicationReviewStatsProjection = x => new ApplicationReviewEntity {
+        Id = x.Id,
+        VacancyReference = x.VacancyReference,
+        Status = x.Status,
+        WithdrawnDate = x.WithdrawnDate,
+        DateSharedWithEmployer = x.DateSharedWithEmployer
+    };
 }
