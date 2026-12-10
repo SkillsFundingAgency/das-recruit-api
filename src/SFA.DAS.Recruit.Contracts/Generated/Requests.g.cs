@@ -269,7 +269,7 @@ public record GetProviderByUkprnApplicationreviewsDashboardApiRequest(int Ukprn)
     public string GetUrl => $"api/provider/{Ukprn}/applicationreviews/dashboard";
 }
 
-/// <summary>GET /api/provider/{ukprn}/alerts &#x2192; <see cref="EmployerAlertsModel"/></summary>
+/// <summary>GET /api/provider/{ukprn}/alerts &#x2192; <see cref="ProviderAlertsModel"/></summary>
 public record GetProviderByUkprnAlertsApiRequest(int Ukprn, string? UserId) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/provider/{Ukprn}/alerts", new Dictionary<string, string?> { ["userId"] = UserId });
