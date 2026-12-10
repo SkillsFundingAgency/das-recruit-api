@@ -121,7 +121,7 @@ public record GetEmployerByAccountIdApplicationreviewsDashboardVacanciesApiReque
         .Concat((Status ?? []).Select(v => new KeyValuePair<string, string?>("status", v.ToString()))));
 }
 
-/// <summary>POST /api/employer/{accountId}/applicationreviews/count &#x2192; <see cref="ApplicationReviewsStats"/></summary>
+/// <summary>POST /api/employer/{accountId}/applicationreviews/count &#x2192; List&lt;<see cref="ApplicationReviewsStats"/>&gt;</summary>
 public class PostEmployerByAccountIdApplicationreviewsCountApiRequest : IPostApiRequest<System.Collections.Generic.List<long>>
 {
     public required long AccountId { get; init; }

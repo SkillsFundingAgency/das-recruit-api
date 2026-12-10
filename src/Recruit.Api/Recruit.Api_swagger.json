@@ -1361,17 +1361,26 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               }
             }
