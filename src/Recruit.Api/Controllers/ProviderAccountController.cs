@@ -138,7 +138,7 @@ public class ProviderAccountController([FromServices] IApplicationReviewsProvide
     [HttpPost]
     [Route("applicationReviews/count")]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    [ProducesResponseType(typeof(ApplicationReviewsStats), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<ApplicationReviewsStats>), StatusCodes.Status200OK)]
     public async Task<IResult> GetCountByVacancyReferences(
         [FromRoute][Required] int ukprn,
         [FromBody][Required] List<long> vacancyReferences,

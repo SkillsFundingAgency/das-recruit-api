@@ -951,26 +951,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/VacancyApplicationsCountRequiringFeedback"
-                  }
+                  "$ref": "#/components/schemas/DataResponseOfListOfVacancyApplicationsCountRequiringFeedback"
                 }
               },
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/VacancyApplicationsCountRequiringFeedback"
-                  }
+                  "$ref": "#/components/schemas/DataResponseOfListOfVacancyApplicationsCountRequiringFeedback"
                 }
               },
               "text/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/VacancyApplicationsCountRequiringFeedback"
-                  }
+                  "$ref": "#/components/schemas/DataResponseOfListOfVacancyApplicationsCountRequiringFeedback"
                 }
               }
             }
@@ -3264,17 +3255,26 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               }
             }
@@ -3858,17 +3858,26 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Report"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Report"
+                  }
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Report"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Report"
+                  }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Report"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Report"
+                  }
                 }
               }
             }
@@ -6046,7 +6055,24 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              }
+            }
           }
         }
       }
@@ -6088,7 +6114,24 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              }
+            }
           }
         }
       }
@@ -7618,6 +7661,24 @@
         },
         "additionalProperties": false
       },
+      "DataResponseOfDictionaryOflongAndApplicationReviewsStats": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ApplicationReviewsStats"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "DataResponseOfint": {
         "required": [
           "data"
@@ -7628,6 +7689,24 @@
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DataResponseOfListOfVacancyApplicationsCountRequiringFeedback": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/VacancyApplicationsCountRequiringFeedback"
+            }
           }
         },
         "additionalProperties": false

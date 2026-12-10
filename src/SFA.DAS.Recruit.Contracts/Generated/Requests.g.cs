@@ -88,7 +88,7 @@ public record GetApplicationreviewsByVacancyReferenceTempStatusByStatusApiReques
     public string GetUrl => $"api/applicationreviews/{VacancyReference}/temp-status/{Status}";
 }
 
-/// <summary>GET /api/applicationreviews/requiring-feedback/by-vacancies &#x2192; List&lt;<see cref="VacancyApplicationsCountRequiringFeedback"/>&gt;</summary>
+/// <summary>GET /api/applicationreviews/requiring-feedback/by-vacancies &#x2192; <see cref="DataResponseOfListOfVacancyApplicationsCountRequiringFeedback"/></summary>
 public record GetApplicationreviewsRequiringFeedbackByVacanciesApiRequest(List<long>? VacancyReferences) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/applicationreviews/requiring-feedback/by-vacancies",
@@ -283,7 +283,7 @@ public record GetProviderByUkprnApplicationreviewsDashboardVacanciesApiRequest(i
         .Concat((Status ?? []).Select(v => new KeyValuePair<string, string?>("status", v.ToString()))));
 }
 
-/// <summary>POST /api/provider/{ukprn}/applicationreviews/count &#x2192; <see cref="ApplicationReviewsStats"/></summary>
+/// <summary>POST /api/provider/{ukprn}/applicationreviews/count &#x2192; List&lt;<see cref="ApplicationReviewsStats"/>&gt;</summary>
 public class PostProviderByUkprnApplicationreviewsCountApiRequest : IPostApiRequest<System.Collections.Generic.List<long>>
 {
     public required int Ukprn { get; init; }
@@ -333,7 +333,7 @@ public record GetReportsByUkprnProviderApiRequest(int Ukprn) : IGetApiRequest
     public string GetUrl => $"api/reports/{Ukprn}/provider";
 }
 
-/// <summary>GET /api/reports &#x2192; <see cref="Report"/></summary>
+/// <summary>GET /api/reports &#x2192; List&lt;<see cref="Report"/>&gt;</summary>
 public record GetReportsApiRequest(ReportOwnerType? OwnerType) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/reports", new Dictionary<string, string?> { ["ownerType"] = OwnerType?.ToString() });
@@ -526,14 +526,14 @@ public record GetVacanciesCountUserByUserIdApiRequest(System.Guid UserId) : IGet
     public string GetUrl => $"api/vacancies/count/user/{UserId}";
 }
 
-/// <summary>GET /api/provider/{ukprn}/vacancies/stats</summary>
+/// <summary>GET /api/provider/{ukprn}/vacancies/stats &#x2192; <see cref="DataResponseOfDictionaryOflongAndApplicationReviewsStats"/></summary>
 public record GetProviderByUkprnVacanciesStatsApiRequest(int Ukprn, List<long>? VacancyReferences) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/provider/{Ukprn}/vacancies/stats",
         (VacancyReferences ?? []).Select(v => new KeyValuePair<string, string?>("vacancyReferences", v.ToString())));
 }
 
-/// <summary>GET /api/employer/{accountId}/vacancies/stats</summary>
+/// <summary>GET /api/employer/{accountId}/vacancies/stats &#x2192; <see cref="DataResponseOfDictionaryOflongAndApplicationReviewsStats"/></summary>
 public record GetEmployerByAccountIdVacanciesStatsApiRequest(long AccountId, List<long>? VacancyReferences) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/employer/{AccountId}/vacancies/stats",

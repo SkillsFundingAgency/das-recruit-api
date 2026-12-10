@@ -210,7 +210,7 @@ public class ReportController(ILogger<ReportController> logger, IBlobStorageServ
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(typeof(Report), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<Report>), StatusCodes.Status200OK)]
     public async Task<IResult> GetMany(
         [FromServices] IReportRepository reportRepository,
         [FromQuery] ReportOwnerType ownerType,
