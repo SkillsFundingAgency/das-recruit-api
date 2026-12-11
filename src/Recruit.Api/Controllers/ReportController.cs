@@ -125,6 +125,42 @@ public class ReportController(ILogger<ReportController> logger, IBlobStorageServ
             return Results.Problem(statusCode: (int)HttpStatusCode.InternalServerError);
         }
     }
+    [HttpGet]
+    [Route("application-summary/{reportId:guid}/data")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(GetApplicationSummaryReportResponse), StatusCodes.Status200OK)]
+    public async Task<IResult> GetApplicationSummaryData(
+        [FromServices] IReportRepository reportRepository,
+        [FromRoute, Required] Guid reportId,
+        CancellationToken token = default)
+    {
+        logger.LogInformation("Recruit API: Received request to get report data for report Id: {ReportId}", reportId);
+
+        var reportEntity = await reportRepository.GetOneAsync(reportId, token);
+        if (reportEntity == null) return TypedResults.NotFound();
+
+        if (!reportEntity.BlobStorageId.HasValue)
+        {
+            return TypedResults.Problem($"Unable to retrieve report '{reportId}' from blob storage.");
+        }
+
+        if (reportEntity.Type == ReportType.QaApplications)
+        {
+            return TypedResults.BadRequest("Incorrect report data for report type. Expected application-summary but was QA");
+        }
+        
+        var json = await blobStorageService.DownloadAsync(reportEntity.BlobStorageId.Value, token);
+        using var doc = JsonDocument.Parse(json);
+        if (!doc.RootElement.TryGetProperty("reports", out _))
+        {
+            return TypedResults.BadRequest("Incorrect report data for report type. Expected application-summary but was application-review");
+        }
+        
+        var summaryResponse = JsonSerializer.Deserialize<GetApplicationSummaryReportResponse>(json, JsonConfig.Options);
+        await reportRepository.IncrementReportDownloadCountAsync(reportId, token);
+        return TypedResults.Ok(summaryResponse);
+    }
 
     [Obsolete("Use /application-review/{reportId:guid}/data or /qa/{reportId:guid}/data")]
     [HttpGet]

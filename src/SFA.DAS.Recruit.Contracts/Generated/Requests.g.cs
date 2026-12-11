@@ -321,6 +321,12 @@ public record GetReportsApplicationReviewByReportIdDataApiRequest(System.Guid Re
     public string GetUrl => $"api/reports/application-review/{ReportId}/data";
 }
 
+/// <summary>GET /api/reports/application-summary/{reportId}/data &#x2192; <see cref="GetApplicationSummaryReportResponse"/></summary>
+public record GetReportsApplicationSummaryByReportIdDataApiRequest(System.Guid ReportId) : IGetApiRequest
+{
+    public string GetUrl => $"api/reports/application-summary/{ReportId}/data";
+}
+
 /// <summary>GET /api/reports/{reportId}/data &#x2192; <see cref="GetQaReportResponse"/></summary>
 public record GetReportsByReportIdDataApiRequest(System.Guid ReportId) : IGetApiRequest
 {
