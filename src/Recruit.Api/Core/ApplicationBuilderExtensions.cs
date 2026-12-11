@@ -2,13 +2,13 @@
 
 public static class ApplicationBuilderExtensions
 {
-    public static IApplicationBuilder UseScalar(this IApplicationBuilder applicationBuilder)
+    public static IApplicationBuilder UseUnsafeDeveloperToolsMiddleware(this IApplicationBuilder applicationBuilder)
     {
         applicationBuilder.Use(async (context, next) =>
         {
-            if (context.Request.Path.StartsWithSegments("/scalar"))
+            if (context.Request.Path.StartsWithSegments("/scalar") || context.Request.Path.StartsWithSegments("/graphql"))
             {
-                context.Response.Headers.ContentSecurityPolicy = "style-src 'self' 'unsafe-inline'; ";
+                context.Response.Headers.ContentSecurityPolicy = "script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; ";
             }
             await next();
         });

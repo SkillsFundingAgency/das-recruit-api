@@ -5,6 +5,7 @@ using SFA.DAS.Recruit.Api.Controllers;
 using SFA.DAS.Recruit.Api.Data.Models;
 using SFA.DAS.Recruit.Api.Data.Repositories;
 using SFA.DAS.Recruit.Api.Domain.Entities;
+using SFA.DAS.Recruit.Api.Models;
 using SFA.DAS.Recruit.Api.Models.Responses.EmployerProfile;
 
 namespace SFA.DAS.Recruit.Api.UnitTests.Controllers.EmployerProfileControllerTests;
@@ -19,7 +20,7 @@ public class WhenPatchingAnEmployerProfile
         CancellationToken token)
     {
         // arrange
-        var patchRequest = new JsonPatchDocument();
+        var patchRequest = new JsonPatchDocument<EmployerProfile>();
         repository
             .Setup(x => x.GetOneAsync(accountLegalEntityId, token))
             .ReturnsAsync(() => null);
@@ -43,24 +44,24 @@ public class WhenPatchingAnEmployerProfile
         CancellationToken token)
     {
         // arrange
-        var patchRequest = new JsonPatchDocument();
-        patchRequest.Operations.AddRange([
-            new Operation("replace", "/AboutOrganisation", null, aboutOrganisation),
-            new Operation("replace", "/TradingName", null, tradingName),
-        ]);
-        repository.Setup(x => x.GetOneAsync(accountLegalEntityId, token)).ReturnsAsync(() => entity);
-        repository.Setup(x => x.UpsertOneAsync(It.IsAny<EmployerProfileEntity>(), It.IsAny<CancellationToken>())).ReturnsAsync(UpsertResult.Create(entity, false));
+        var patchRequest = new JsonPatchDocument<EmployerProfile>();
+        patchRequest.Replace(x => x.AboutOrganisation, aboutOrganisation);
+        patchRequest.Replace(x => x.TradingName, tradingName);
+        repository
+            .Setup(x => x.GetOneAsync(accountLegalEntityId, token))
+            .ReturnsAsync(() => entity);
+        repository
+            .Setup(x => x.UpsertOneAsync(It.IsAny<EmployerProfileEntity>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(UpsertResult.Create(entity, false));
 
         // act
         var result = await sut.PatchOne(repository.Object, accountLegalEntityId, patchRequest, token);
         var patchResult = result as Ok<PatchEmployerProfileResponse>;
         
         // assert
-        repository.Verify(x => x.UpsertOneAsync(entity, token), Times.Once());
-        entity.TradingName.Should().Be(tradingName);
-        entity.AboutOrganisation.Should().Be(aboutOrganisation);
         patchResult.Should().NotBeNull();
-        patchResult.Value.Should().BeEquivalentTo(entity, options => options.ExcludingMissingMembers());
+        patchResult.Value.AboutOrganisation.Should().Be(aboutOrganisation);
+        patchResult.Value.TradingName.Should().Be(tradingName);
     }
     
     [Test, RecursiveMoqAutoData]
@@ -72,8 +73,8 @@ public class WhenPatchingAnEmployerProfile
         CancellationToken token)
     {
         // arrange
-        var patchRequest = new JsonPatchDocument();
-        patchRequest.Operations.AddRange([new Operation("replace", "/Foo", null, "A new value")]);
+        var patchRequest = new JsonPatchDocument<EmployerProfile>();
+        patchRequest.Operations.Add(new Operation<EmployerProfile>("replace", "/Foo", null, "A new value"));
         repository.Setup(x => x.GetOneAsync(accountLegalEntityId, token)).ReturnsAsync(() => entity);
 
         // act

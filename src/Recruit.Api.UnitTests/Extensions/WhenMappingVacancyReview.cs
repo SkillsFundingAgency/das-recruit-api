@@ -13,7 +13,7 @@ public class WhenMappingVacancyReview
         // arrange
         var id = Guid.NewGuid();
         var request = new PutVacancyReviewRequest {
-            VacancyReference = "VAC1234",
+            VacancyReference = 1234,
             VacancyTitle = "vacancyTitle",
             CreatedDate = DateTime.Now.AddDays(-1),
             SlaDeadLine = DateTime.Now,
