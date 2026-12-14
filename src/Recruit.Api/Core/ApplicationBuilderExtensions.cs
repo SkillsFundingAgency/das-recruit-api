@@ -8,7 +8,7 @@ public static class ApplicationBuilderExtensions
         {
             if (context.Request.Path.StartsWithSegments("/scalar") || context.Request.Path.StartsWithSegments("/graphql"))
             {
-                context.Response.Headers.ContentSecurityPolicy = "script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; ";
+                context.Response.Headers.ContentSecurityPolicy = "script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; ";
             }
             await next();
         });
