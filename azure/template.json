@@ -193,6 +193,53 @@
         },
         {
             "apiVersion": "2021-04-01",
+            "name": "[concat(variables('appServiceName'), '-storage-management-policy-', parameters('utcValue'))]",
+            "type": "Microsoft.Resources/deployments",
+            "resourceGroup": "[variables('resourceGroupName')]",
+            "properties": {
+                "mode": "Incremental",
+                "templateLink": {
+                    "uri": "[concat(variables('deploymentUrlBase'),'storage-management-policy.json')]",
+                    "contentVersion": "1.0.0.0"
+                },
+                "parameters": {
+                    "storageAccountName": {
+                        "value": "[variables('storageAccountName')]"
+                    },
+                    "policyRules": {
+                        "value": [
+                            {
+                                "enabled": true,
+                                "name": "delete-provider-application-reports-older-than-8-days",
+                                "type": "Lifecycle",
+                                "definition": {
+                                    "actions": {
+                                        "baseBlob": {
+                                            "delete": {
+                                                "daysAfterModificationGreaterThan": 8
+                                            }
+                                        }
+                                    },
+                                    "filters": {
+                                        "blobTypes": [
+                                            "blockBlob"
+                                        ],
+                                        "prefixMatch": [
+                                            "provider-application-reports/"
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "dependsOn": [
+                "[concat(variables('appServiceName'), '-storage-account-', parameters('utcValue'))]"
+            ]
+        },
+        {
+            "apiVersion": "2021-04-01",
             "name": "[concat(variables('appServiceName'), '-', parameters('utcValue'))]",
             "type": "Microsoft.Resources/deployments",
             "resourceGroup": "[variables('resourceGroupName')]",
