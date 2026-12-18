@@ -111,7 +111,7 @@ public class WhenCreatingVacancyClosedByQaNotifications: BaseFixture
         vacancy.ClosureReason = ClosureReason.WithdrawnByQa;
         vacancy.AccountId = accountId;
         vacancy.OwnerType = OwnerType.Provider;
-        var templateHelper = new EmailTemplateHelper(new DevelopmentEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
+        var templateHelper = new EmailTemplateHelper(new ProductionEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
         providerUser.UserType = UserType.Provider;
         providerUser.Ukprn = vacancy.Ukprn;
         providerUser.LastSignedInDate = DateTime.UtcNow.AddMinutes(-1);
@@ -151,7 +151,7 @@ public class WhenCreatingVacancyClosedByQaNotifications: BaseFixture
         vacancy.ClosureReason = ClosureReason.WithdrawnByQa;
         vacancy.AccountId = accountId;
         vacancy.OwnerType = OwnerType.Employer;
-        var templateHelper = new EmailTemplateHelper(new DevelopmentEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
+        var templateHelper = new EmailTemplateHelper(new ProductionEmailTemplateIds(), new DevelopmentRecruitBaseUrls("local"), new DevelopmentFaaBaseUrls("local"));
         employerUser.UserType = UserType.Employer;
         employerUser.LastSignedInDate = DateTime.UtcNow.AddMinutes(-1);
         employerUser.EmployerAccounts = [employerAccount];

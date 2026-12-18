@@ -5393,17 +5393,26 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Vacancy"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Vacancy"
+                  }
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Vacancy"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Vacancy"
+                  }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Vacancy"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Vacancy"
+                  }
                 }
               }
             }
@@ -6351,7 +6360,7 @@
             "schema": {
               "type": "array",
               "items": {
-                "type": "string"
+                "$ref": "#/components/schemas/ManualQaOutcome"
               }
             }
           },
@@ -6530,7 +6539,7 @@
             "schema": {
               "type": "array",
               "items": {
-                "type": "string"
+                "$ref": "#/components/schemas/ManualQaOutcome"
               }
             }
           },
@@ -6835,7 +6844,6 @@
         ],
         "responses": {
           "200": {
-            "description": null,
             "content": {
               "text/plain": {
                 "schema": {
@@ -6848,7 +6856,6 @@
             }
           },
           "503": {
-            "description": null,
             "content": {
               "text/plain": {
                 "schema": {
@@ -8040,6 +8047,16 @@
           }
         },
         "additionalProperties": false
+      },
+      "ManualQaOutcome": {
+        "enum": [
+          "Approved",
+          "Referred",
+          "Transferred",
+          "Blocked",
+          "Bypassed"
+        ],
+        "type": "string"
       },
       "NotificationEmail": {
         "required": [
@@ -10091,9 +10108,13 @@
             "format": "date-time"
           },
           "manualOutcome": {
-            "type": [
-              "null",
-              "string"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ManualQaOutcome"
+              }
             ]
           },
           "manualQaComment": {
@@ -10259,9 +10280,13 @@
             "format": "date-time"
           },
           "outcome": {
-            "type": [
-              "null",
-              "string"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ManualQaOutcome"
+              }
             ]
           },
           "numberOfIssuesReported": {
@@ -11480,9 +11505,13 @@
             "format": "date-time"
           },
           "manualOutcome": {
-            "type": [
-              "null",
-              "string"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ManualQaOutcome"
+              }
             ]
           },
           "manualQaComment": {

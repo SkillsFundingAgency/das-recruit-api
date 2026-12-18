@@ -70,9 +70,7 @@ public static class AddServiceRegistrationExtension
         services.AddSingleton<IFaaBaseUrl>(isProduction
             ? new ProductionFaaBaseUrls()
             : new DevelopmentFaaBaseUrls(env));
-        services.AddSingleton<IEmailTemplateIds>(isProduction
-            ? new ProductionEmailTemplateIds()
-            : new DevelopmentEmailTemplateIds());
+        services.AddSingleton<IEmailTemplateIds>(new ProductionEmailTemplateIds());
         
         services.AddSingleton<IEmailTemplateHelper, EmailTemplateHelper>();
         services.AddScoped<ApplicationSharedWithEmployerNotificationFactory>();
