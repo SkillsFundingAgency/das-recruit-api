@@ -64,28 +64,29 @@ public class EmployerProfileAddressController: ControllerBase
         [FromServices] IEmployerProfileAddressRepository repository,
         [FromRoute] long accountLegalEntityId,
         [FromRoute] int id,
-        [FromBody] JsonPatchDocument patchRequest,
+        [FromBody] JsonPatchDocument<EmployerProfileAddress> patchRequest,
         CancellationToken cancellationToken)
     {
-        var address = await repository.GetOneAsync(new EmployerProfileAddressKey(accountLegalEntityId, id), cancellationToken);
-        if (address is null)
+        var employerProfileAddressEntity = await repository.GetOneAsync(new EmployerProfileAddressKey(accountLegalEntityId, id), cancellationToken);
+        if (employerProfileAddressEntity is null)
         {
             return Results.NotFound();
         }
 
-        var patchDocument = patchRequest.ToDomain<EmployerProfileAddressEntity>();
         try
         {
-            patchDocument.ThrowIfOperationsOn([nameof(EmployerProfileEntity.AccountLegalEntityId)]);
-            patchDocument.ApplyTo(address);
+            patchRequest.ThrowIfOperationsOn([nameof(EmployerProfileEntity.AccountId)]);
+            var employerProfile = employerProfileAddressEntity.ToGetResponse();
+            patchRequest.ApplyTo(employerProfile);
+            employerProfileAddressEntity = employerProfile.ToEntity(employerProfileAddressEntity.AccountLegalEntityId);
         }
         catch (JsonPatchException ex)
         {
             return TypedResults.ValidationProblem(ex.ToProblemsDictionary());
         }
 
-        await repository.UpsertOneAsync(address, cancellationToken);
-        return TypedResults.Ok(address.ToPatchResponse());
+        await repository.UpsertOneAsync(employerProfileAddressEntity, cancellationToken);
+        return TypedResults.Ok(employerProfileAddressEntity.ToPatchResponse());
     }
 
     [HttpDelete, Route("{id:int}")]

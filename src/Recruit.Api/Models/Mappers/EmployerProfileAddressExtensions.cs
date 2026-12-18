@@ -57,4 +57,21 @@ internal static class EmployerProfileAddressExtensions
             Longitude = request.Longitude
         };
     }
+    
+    public static EmployerProfileAddressEntity ToEntity(this EmployerProfileAddress source, long accountLegalEntityId)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        
+        return new EmployerProfileAddressEntity {
+            AccountLegalEntityId = accountLegalEntityId,
+            AddressLine1 = source.AddressLine1,
+            AddressLine2 = source.AddressLine2,
+            AddressLine3 = source.AddressLine3,
+            AddressLine4 = source.AddressLine4,
+            Id = source.Id,
+            Latitude = source.Latitude,
+            Longitude = source.Longitude,
+            Postcode = source.Postcode,
+        };
+    }
 }

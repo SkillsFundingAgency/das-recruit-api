@@ -297,7 +297,7 @@ public class ApplicationReviewController([FromServices] IApplicationReviewsProvi
 
     [HttpGet]
     [Route($"~/{RouteNames.ApplicationReview}/requiring-feedback/by-vacancies")]
-    [ProducesResponseType(typeof(List<VacancyApplicationsCountRequiringFeedback>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(DataResponse<List<VacancyApplicationsCountRequiringFeedback>>), StatusCodes.Status200OK)]
     public async Task<IResult> GetVacancyApplicationsCountRequiringFeedback(
         [FromQuery][Required] List<long> vacancyReferences,
         CancellationToken token = default)

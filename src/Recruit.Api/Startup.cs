@@ -178,14 +178,17 @@ internal class Startup
         app.UseRouting();
         app.UseAuthorization();
 
+        #if DEBUG
         if (IsEnvironmentLocalOrDev)
         {
-            app.UseScalar();
+            app.UseUnsafeDeveloperToolsMiddleware();
         }
+        #endif
         
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapOpenApi();
+            #if DEBUG
             if (IsEnvironmentLocalOrDev) 
             {
                 endpoints.MapScalarApiReference(options => options
@@ -200,6 +203,7 @@ internal class Startup
                     .WithTitle("Recruit Inner API")
                 );
             }
+            #endif
             endpoints.MapControllers();
             var graphQlBuilder = endpoints
                 .MapGraphQL()

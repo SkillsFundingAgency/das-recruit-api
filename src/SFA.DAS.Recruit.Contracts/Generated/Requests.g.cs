@@ -88,7 +88,7 @@ public record GetApplicationreviewsByVacancyReferenceTempStatusByStatusApiReques
     public string GetUrl => $"api/applicationreviews/{VacancyReference}/temp-status/{Status}";
 }
 
-/// <summary>GET /api/applicationreviews/requiring-feedback/by-vacancies &#x2192; List&lt;<see cref="VacancyApplicationsCountRequiringFeedback"/>&gt;</summary>
+/// <summary>GET /api/applicationreviews/requiring-feedback/by-vacancies &#x2192; <see cref="DataResponseOfListOfVacancyApplicationsCountRequiringFeedback"/></summary>
 public record GetApplicationreviewsRequiringFeedbackByVacanciesApiRequest(List<long>? VacancyReferences) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/applicationreviews/requiring-feedback/by-vacancies",
@@ -121,7 +121,7 @@ public record GetEmployerByAccountIdApplicationreviewsDashboardVacanciesApiReque
         .Concat((Status ?? []).Select(v => new KeyValuePair<string, string?>("status", v.ToString()))));
 }
 
-/// <summary>POST /api/employer/{accountId}/applicationreviews/count &#x2192; <see cref="ApplicationReviewsStats"/></summary>
+/// <summary>POST /api/employer/{accountId}/applicationreviews/count &#x2192; List&lt;<see cref="ApplicationReviewsStats"/>&gt;</summary>
 public class PostEmployerByAccountIdApplicationreviewsCountApiRequest : IPostApiRequest<System.Collections.Generic.List<long>>
 {
     public required long AccountId { get; init; }
@@ -157,12 +157,12 @@ public record DeleteEmployerProfilesByAccountLegalEntityIdAddressesByIdApiReques
 }
 
 /// <summary>PATCH /api/employer/profiles/{accountLegalEntityId}/addresses/{id} &#x2192; <see cref="EmployerProfileAddress"/></summary>
-public class PatchEmployerProfilesByAccountLegalEntityIdAddressesByIdApiRequest : IPatchApiRequest<Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument<JsonPatchDocument>>
+public class PatchEmployerProfilesByAccountLegalEntityIdAddressesByIdApiRequest : IPatchApiRequest<Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument<EmployerProfileAddress>>
 {
     public required long AccountLegalEntityId { get; init; }
     public required int Id { get; init; }
     public string PatchUrl => $"api/employer/profiles/{AccountLegalEntityId}/addresses/{Id}";
-    public Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument<JsonPatchDocument> Data { get; set; } = default!;
+    public Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument<EmployerProfileAddress> Data { get; set; } = default!;
 }
 
 /// <summary>GET /api/employer/{accountId}/profiles &#x2192; List&lt;<see cref="EmployerProfile"/>&gt;</summary>
@@ -193,11 +193,11 @@ public record DeleteEmployerProfilesByAccountLegalEntityIdApiRequest(long Accoun
 }
 
 /// <summary>PATCH /api/employer/profiles/{accountLegalEntityId} &#x2192; <see cref="PatchEmployerProfileResponse"/></summary>
-public class PatchEmployerProfilesByAccountLegalEntityIdApiRequest : IPatchApiRequest<Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument<JsonPatchDocument>>
+public class PatchEmployerProfilesByAccountLegalEntityIdApiRequest : IPatchApiRequest<Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument<EmployerProfile>>
 {
     public required long AccountLegalEntityId { get; init; }
     public string PatchUrl => $"api/employer/profiles/{AccountLegalEntityId}";
-    public Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument<JsonPatchDocument> Data { get; set; } = default!;
+    public Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument<EmployerProfile> Data { get; set; } = default!;
 }
 
 /// <summary>GET /api/notifications/batch/by/date &#x2192; <see cref="GetNotificationsBatchByDateResponse"/></summary>
@@ -269,7 +269,7 @@ public record GetProviderByUkprnApplicationreviewsDashboardApiRequest(int Ukprn)
     public string GetUrl => $"api/provider/{Ukprn}/applicationreviews/dashboard";
 }
 
-/// <summary>GET /api/provider/{ukprn}/alerts &#x2192; <see cref="EmployerAlertsModel"/></summary>
+/// <summary>GET /api/provider/{ukprn}/alerts &#x2192; <see cref="ProviderAlertsModel"/></summary>
 public record GetProviderByUkprnAlertsApiRequest(int Ukprn, string? UserId) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/provider/{Ukprn}/alerts", new Dictionary<string, string?> { ["userId"] = UserId });
@@ -283,7 +283,7 @@ public record GetProviderByUkprnApplicationreviewsDashboardVacanciesApiRequest(i
         .Concat((Status ?? []).Select(v => new KeyValuePair<string, string?>("status", v.ToString()))));
 }
 
-/// <summary>POST /api/provider/{ukprn}/applicationreviews/count &#x2192; <see cref="ApplicationReviewsStats"/></summary>
+/// <summary>POST /api/provider/{ukprn}/applicationreviews/count &#x2192; List&lt;<see cref="ApplicationReviewsStats"/>&gt;</summary>
 public class PostProviderByUkprnApplicationreviewsCountApiRequest : IPostApiRequest<System.Collections.Generic.List<long>>
 {
     public required int Ukprn { get; init; }
@@ -309,6 +309,24 @@ public record GetReportsByReportIdApiRequest(System.Guid ReportId) : IGetApiRequ
     public string GetUrl => $"api/reports/{ReportId}";
 }
 
+/// <summary>GET /api/reports/qa/{reportId}/data &#x2192; <see cref="GetQaReportResponse"/></summary>
+public record GetReportsQaByReportIdDataApiRequest(System.Guid ReportId) : IGetApiRequest
+{
+    public string GetUrl => $"api/reports/qa/{ReportId}/data";
+}
+
+/// <summary>GET /api/reports/application-review/{reportId}/data &#x2192; <see cref="GetApplicationReviewReportResponse"/></summary>
+public record GetReportsApplicationReviewByReportIdDataApiRequest(System.Guid ReportId) : IGetApiRequest
+{
+    public string GetUrl => $"api/reports/application-review/{ReportId}/data";
+}
+
+/// <summary>GET /api/reports/application-summary/{reportId}/data &#x2192; <see cref="GetApplicationSummaryReportResponse"/></summary>
+public record GetReportsApplicationSummaryByReportIdDataApiRequest(System.Guid ReportId) : IGetApiRequest
+{
+    public string GetUrl => $"api/reports/application-summary/{ReportId}/data";
+}
+
 /// <summary>GET /api/reports/{reportId}/data &#x2192; <see cref="GetQaReportResponse"/></summary>
 public record GetReportsByReportIdDataApiRequest(System.Guid ReportId) : IGetApiRequest
 {
@@ -321,7 +339,7 @@ public record GetReportsByUkprnProviderApiRequest(int Ukprn) : IGetApiRequest
     public string GetUrl => $"api/reports/{Ukprn}/provider";
 }
 
-/// <summary>GET /api/reports &#x2192; <see cref="Report"/></summary>
+/// <summary>GET /api/reports &#x2192; List&lt;<see cref="Report"/>&gt;</summary>
 public record GetReportsApiRequest(ReportOwnerType? OwnerType) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/reports", new Dictionary<string, string?> { ["ownerType"] = OwnerType?.ToString() });
@@ -514,14 +532,14 @@ public record GetVacanciesCountUserByUserIdApiRequest(System.Guid UserId) : IGet
     public string GetUrl => $"api/vacancies/count/user/{UserId}";
 }
 
-/// <summary>GET /api/provider/{ukprn}/vacancies/stats</summary>
+/// <summary>GET /api/provider/{ukprn}/vacancies/stats &#x2192; <see cref="DataResponseOfDictionaryOflongAndApplicationReviewsStats"/></summary>
 public record GetProviderByUkprnVacanciesStatsApiRequest(int Ukprn, List<long>? VacancyReferences) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/provider/{Ukprn}/vacancies/stats",
         (VacancyReferences ?? []).Select(v => new KeyValuePair<string, string?>("vacancyReferences", v.ToString())));
 }
 
-/// <summary>GET /api/employer/{accountId}/vacancies/stats</summary>
+/// <summary>GET /api/employer/{accountId}/vacancies/stats &#x2192; <see cref="DataResponseOfDictionaryOflongAndApplicationReviewsStats"/></summary>
 public record GetEmployerByAccountIdVacanciesStatsApiRequest(long AccountId, List<long>? VacancyReferences) : IGetApiRequest
 {
     public string GetUrl => QueryHelpers.AddQueryString($"api/employer/{AccountId}/vacancies/stats",
