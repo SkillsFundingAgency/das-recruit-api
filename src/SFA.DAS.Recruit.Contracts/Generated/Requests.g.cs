@@ -486,6 +486,21 @@ public record GetVacanciesLiveApiRequest(int? Page, int? PageSize, System.DateTi
     public string GetUrl => QueryHelpers.AddQueryString($"api/vacancies/live", new Dictionary<string, string?> { ["page"] = Page?.ToString(), ["pageSize"] = PageSize?.ToString(), ["closingDate"] = ClosingDate?.ToString("s") });
 }
 
+/// <summary>GET /api/vacancies &#x2192; <see cref="PagedResponseOfVacancySearchIndexResponse"/></summary>
+public record GetVacanciesApiRequest(int? Page, int? PageSize) : IGetApiRequest
+{
+    public string GetUrl => QueryHelpers.AddQueryString($"api/vacancies", new Dictionary<string, string?> { ["page"] = Page?.ToString(), ["pageSize"] = PageSize?.ToString() });
+}
+
+/// <summary>POST /api/vacancies &#x2192; <see cref="Vacancy"/></summary>
+public class PostVacanciesApiRequest(PostVacancyRequest postVacancyRequest) : IPostApiRequest
+{
+    public VacancyRuleSet? RuleSet { get; set; }
+    public bool? ValidateOnly { get; set; }
+    public string PostUrl => QueryHelpers.AddQueryString($"api/vacancies", new Dictionary<string, string?> { ["ruleSet"] = RuleSet?.ToString()?.Replace(" ", ""), ["validateOnly"] = ValidateOnly?.ToString() });
+    public object Data { get; set; } = postVacancyRequest;
+}
+
 /// <summary>GET /api/vacancies/{vacancyReference}/closed &#x2192; <see cref="Vacancy"/></summary>
 public record GetVacanciesByVacancyReferenceClosedApiRequest(long VacancyReference) : IGetApiRequest
 {
@@ -515,15 +530,6 @@ public record GetProviderByUkprnVacanciesApiRequest(int Ukprn, int? Page, int? P
 public record GetVacanciesTotalPositionsAvailableApiRequest() : IGetApiRequest
 {
     public string GetUrl => $"api/vacancies/total-positions-available";
-}
-
-/// <summary>POST /api/vacancies &#x2192; <see cref="Vacancy"/></summary>
-public class PostVacanciesApiRequest(PostVacancyRequest postVacancyRequest) : IPostApiRequest
-{
-    public VacancyRuleSet? RuleSet { get; set; }
-    public bool? ValidateOnly { get; set; }
-    public string PostUrl => QueryHelpers.AddQueryString($"api/vacancies", new Dictionary<string, string?> { ["ruleSet"] = RuleSet?.ToString()?.Replace(" ", ""), ["validateOnly"] = ValidateOnly?.ToString() });
-    public object Data { get; set; } = postVacancyRequest;
 }
 
 /// <summary>GET /api/vacancies/count/user/{userId} &#x2192; <see cref="DataResponseOfint"/></summary>
