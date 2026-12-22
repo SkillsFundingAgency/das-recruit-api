@@ -66,28 +66,29 @@ public class EmployerProfileController: ControllerBase
     public async Task<IResult> PatchOne(
         [FromServices] IEmployerProfileRepository repository,
         [FromRoute] long accountLegalEntityId,
-        [FromBody] JsonPatchDocument patchRequest,
+        [FromBody] JsonPatchDocument<EmployerProfile> patchRequest,
         CancellationToken cancellationToken)
     {
-        var employerProfile = await repository.GetOneAsync(accountLegalEntityId, cancellationToken);
-        if (employerProfile is null)
+        var employerProfileEntity = await repository.GetOneAsync(accountLegalEntityId, cancellationToken);
+        if (employerProfileEntity is null)
         {
             return Results.NotFound();
         }
 
-        var patchDocument = patchRequest.ToDomain<EmployerProfileEntity>();
         try
         {
-            patchDocument.ThrowIfOperationsOn([nameof(EmployerProfileEntity.AccountId)]);
-            patchDocument.ApplyTo(employerProfile);
+            patchRequest.ThrowIfOperationsOn([nameof(EmployerProfileEntity.AccountId)]);
+            var employerProfile = employerProfileEntity.ToGetResponse();
+            patchRequest.ApplyTo(employerProfile);
+            employerProfileEntity = employerProfile.ToEntity();
         }
         catch (JsonPatchException ex)
         {
             return TypedResults.ValidationProblem(ex.ToProblemsDictionary());
         }
 
-        await repository.UpsertOneAsync(employerProfile, cancellationToken);
-        return TypedResults.Ok(employerProfile.ToPatchResponse());
+        await repository.UpsertOneAsync(employerProfileEntity, cancellationToken);
+        return TypedResults.Ok(employerProfileEntity.ToPatchResponse());
     }
 
     [HttpDelete]

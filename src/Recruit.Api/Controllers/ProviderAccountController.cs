@@ -77,7 +77,7 @@ public class ProviderAccountController([FromServices] IApplicationReviewsProvide
     [HttpGet]
     [Route("alerts")]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    [ProducesResponseType(typeof(EmployerAlertsModel), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProviderAlertsModel), StatusCodes.Status200OK)]
     public async Task<IResult> GetProviderAlertsByAccountId(
         [FromRoute][Required] int ukprn,
         [FromQuery] string? userId = null,
@@ -87,7 +87,7 @@ public class ProviderAccountController([FromServices] IApplicationReviewsProvide
         {
             logger.LogInformation("Recruit API: Received query to get provider alerts by ukprn id : {Ukprn}", ukprn);
 
-            if (string.IsNullOrEmpty(userId)) return TypedResults.Ok(new EmployerAlertsModel());
+            if (string.IsNullOrEmpty(userId)) return TypedResults.Ok(new ProviderAlertsModel());
 
             var transferredVacanciesAlert = await alertsProvider.GetProviderTransferredVacanciesAlertByUkprn(ukprn, userId, token);
             var blockedProviderAlert = await alertsProvider.GetWithDrawnByQaAlertByUkprnId(ukprn, userId, token);
@@ -138,7 +138,7 @@ public class ProviderAccountController([FromServices] IApplicationReviewsProvide
     [HttpPost]
     [Route("applicationReviews/count")]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    [ProducesResponseType(typeof(ApplicationReviewsStats), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<ApplicationReviewsStats>), StatusCodes.Status200OK)]
     public async Task<IResult> GetCountByVacancyReferences(
         [FromRoute][Required] int ukprn,
         [FromBody][Required] List<long> vacancyReferences,

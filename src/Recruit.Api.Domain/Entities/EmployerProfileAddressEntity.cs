@@ -5,8 +5,8 @@ namespace SFA.DAS.Recruit.Api.Domain.Entities;
 public class EmployerProfileAddressEntity
 {
     [Key]
-    public int Id { get; init; }
-    public long AccountLegalEntityId { get; init; }
+    public int Id { get; set; }
+    public long AccountLegalEntityId { get; set; }
     public required string AddressLine1 { get; init; }
     public string? AddressLine2 { get; init; }
     public string? AddressLine3 { get; init; }

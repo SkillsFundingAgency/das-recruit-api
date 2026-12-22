@@ -951,26 +951,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/VacancyApplicationsCountRequiringFeedback"
-                  }
+                  "$ref": "#/components/schemas/DataResponseOfListOfVacancyApplicationsCountRequiringFeedback"
                 }
               },
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/VacancyApplicationsCountRequiringFeedback"
-                  }
+                  "$ref": "#/components/schemas/DataResponseOfListOfVacancyApplicationsCountRequiringFeedback"
                 }
               },
               "text/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/VacancyApplicationsCountRequiringFeedback"
-                  }
+                  "$ref": "#/components/schemas/DataResponseOfListOfVacancyApplicationsCountRequiringFeedback"
                 }
               }
             }
@@ -1361,17 +1352,26 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               }
             }
@@ -1709,7 +1709,8 @@
               }
             }
           }
-        }
+        },
+        "x-patch-document-type": "EmployerProfileAddress"
       },
       "delete": {
         "tags": [
@@ -2100,7 +2101,8 @@
               }
             }
           }
-        }
+        },
+        "x-patch-document-type": "EmployerProfile"
       },
       "delete": {
         "tags": [
@@ -3072,17 +3074,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/EmployerAlertsModel"
+                  "$ref": "#/components/schemas/ProviderAlertsModel"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EmployerAlertsModel"
+                  "$ref": "#/components/schemas/ProviderAlertsModel"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EmployerAlertsModel"
+                  "$ref": "#/components/schemas/ProviderAlertsModel"
                 }
               }
             }
@@ -3253,17 +3255,26 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApplicationReviewsStats"
+                  }
                 }
               }
             }
@@ -3445,6 +3456,270 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/qa/{reportId}/data": {
+      "get": {
+        "tags": [
+          "Report"
+        ],
+        "parameters": [
+          {
+            "name": "reportId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Version",
+            "in": "header",
+            "required": true,
+            "example": "1.0"
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetQaReportResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetQaReportResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetQaReportResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/application-review/{reportId}/data": {
+      "get": {
+        "tags": [
+          "Report"
+        ],
+        "parameters": [
+          {
+            "name": "reportId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Version",
+            "in": "header",
+            "required": true,
+            "example": "1.0"
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApplicationReviewReportResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApplicationReviewReportResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApplicationReviewReportResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/application-summary/{reportId}/data": {
+      "get": {
+        "tags": [
+          "Report"
+        ],
+        "parameters": [
+          {
+            "name": "reportId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Version",
+            "in": "header",
+            "required": true,
+            "example": "1.0"
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApplicationSummaryReportResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApplicationSummaryReportResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApplicationSummaryReportResponse"
                 }
               }
             }
@@ -3669,17 +3944,26 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Report"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Report"
+                  }
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Report"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Report"
+                  }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Report"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Report"
+                  }
                 }
               }
             }
@@ -5877,7 +6161,24 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              }
+            }
           }
         }
       }
@@ -5919,7 +6220,24 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseOfDictionaryOflongAndApplicationReviewsStats"
+                }
+              }
+            }
           }
         }
       }
@@ -7449,6 +7767,24 @@
         },
         "additionalProperties": false
       },
+      "DataResponseOfDictionaryOflongAndApplicationReviewsStats": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ApplicationReviewsStats"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "DataResponseOfint": {
         "required": [
           "data"
@@ -7459,6 +7795,24 @@
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DataResponseOfListOfVacancyApplicationsCountRequiringFeedback": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/VacancyApplicationsCountRequiringFeedback"
+            }
           }
         },
         "additionalProperties": false
@@ -7891,6 +8245,18 @@
               "null",
               "string"
             ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApplicationSummaryReportResponse": {
+        "type": "object",
+        "properties": {
+          "reports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationSummaryReport"
+            }
           }
         },
         "additionalProperties": false
@@ -9040,6 +9406,18 @@
         ],
         "type": "string"
       },
+      "ProviderAlertsModel": {
+        "type": "object",
+        "properties": {
+          "providerTransferredVacanciesAlert": {
+            "$ref": "#/components/schemas/ProviderTransferredVacanciesAlertModel"
+          },
+          "withdrawnVacanciesAlert": {
+            "$ref": "#/components/schemas/WithdrawnVacanciesAlertModel"
+          }
+        },
+        "additionalProperties": false
+      },
       "ProviderDashboardModel": {
         "type": "object",
         "properties": {
@@ -9110,6 +9488,18 @@
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProviderTransferredVacanciesAlertModel": {
+        "type": "object",
+        "properties": {
+          "legalEntityNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "additionalProperties": false
@@ -10044,14 +10434,12 @@
         "type": "object",
         "properties": {
           "vacancyReference": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/VacancyReference"
-              }
-            ]
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
           },
           "vacancyTitle": {
             "type": "string"
@@ -11430,9 +11818,6 @@
         },
         "additionalProperties": false
       },
-      "VacancyReference": {
-        "type": "string"
-      },
       "VacancyReview": {
         "required": [
           "vacancyReference",
@@ -11453,7 +11838,9 @@
             "format": "uuid"
           },
           "vacancyReference": {
-            "$ref": "#/components/schemas/VacancyReference"
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": "integer",
+            "format": "int64"
           },
           "vacancyTitle": {
             "type": "string"

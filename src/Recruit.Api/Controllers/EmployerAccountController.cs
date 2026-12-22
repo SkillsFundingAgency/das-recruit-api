@@ -147,7 +147,7 @@ namespace SFA.DAS.Recruit.Api.Controllers
         [HttpPost]
         [Route("applicationReviews/count")]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [ProducesResponseType(typeof(ApplicationReviewsStats), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(List<ApplicationReviewsStats>), StatusCodes.Status200OK)]
         public async Task<IResult> GetCountByVacancyReferences(
             [FromRoute][Required] long accountId,
             [FromQuery] string? applicationSharedFilteringStatus,

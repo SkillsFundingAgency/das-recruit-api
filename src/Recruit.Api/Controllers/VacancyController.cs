@@ -514,6 +514,7 @@ public class VacancyController : Controller
     }
     
     [HttpGet, Route($"~/{RouteNames.Provider}/{{ukprn:int}}/{RouteElements.Vacancies}/stats")]
+    [ProducesResponseType(typeof(DataResponse<Dictionary<long, ApplicationReviewsStats>>), StatusCodes.Status200OK)]
     public async Task<IResult> GetProviderVacancyApplicationStats(
         [FromServices] IApplicationReviewsProvider applicationReviewsProvider,
         [FromRoute] int ukprn,
@@ -526,6 +527,7 @@ public class VacancyController : Controller
     }
     
     [HttpGet, Route($"~/{RouteNames.Employer}/{{accountId:long}}/{RouteElements.Vacancies}/stats")]
+    [ProducesResponseType(typeof(DataResponse<Dictionary<long, ApplicationReviewsStats>>), StatusCodes.Status200OK)]
     public async Task<IResult> GetEmployerVacancyApplicationStats(
         [FromServices] IApplicationReviewsProvider applicationReviewsProvider,
         [FromRoute] long accountId,
