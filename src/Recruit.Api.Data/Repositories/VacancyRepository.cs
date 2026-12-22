@@ -29,6 +29,7 @@ public interface IVacancyRepository : IReadRepository<VacancyEntity, Guid>, IWri
     Task<VacancyEntity?> GetOneByVacancyReferenceAsync(long vacancyReference, CancellationToken cancellationToken);
     Task<VacancyEntity?> GetOneLiveVacancyByVacancyReferenceAsync(VacancyReference vacancyReference, CancellationToken cancellationToken);
     Task<PaginatedList<VacancyEntity>> GetManyLiveVacancies(int page, int pageSize, DateTime? closingDate, CancellationToken cancellationToken = default);
+    Task<PaginatedList<VacancyEntity>> GetMany(int page, int pageSize, CancellationToken cancellationToken = default);
     Task<List<VacancyTransferSummaryEntity>> GetAllTransferInfoByAccountId(long accountId, CancellationToken cancellationToken);
     Task<List<VacancyTransferSummaryEntity>> GetAllTransferInfoByUkprn(int ukprn, CancellationToken cancellationToken);
     Task<VacancyEntity?> GetOneClosedVacancyByVacancyReference(VacancyReference vacancyReference, CancellationToken cancellationToken);
@@ -235,6 +236,28 @@ public class VacancyRepository(IRecruitDataContext dataContext) : IVacancyReposi
             query = query.Where(v => v.ClosingDate >= dateTimeNow);
         }
         
+        int count = await query.CountAsync(cancellationToken);
+        var items = await query
+            .OrderByDescending(v => v.ClosingDate)
+            .Skip(skip)
+            .Take(pageSize).ToListAsync(cancellationToken);
+
+        return new PaginatedList<VacancyEntity>(items, count, page, pageSize);
+    }
+
+    public async Task<PaginatedList<VacancyEntity>> GetMany(int page = 1, int pageSize = 500, CancellationToken cancellationToken = default)
+    {
+        page = Math.Max(page, 1);
+        pageSize = Math.Max(pageSize, 1);
+
+        int skip = (page - 1) * pageSize;
+
+        IQueryable<VacancyEntity> query = dataContext
+            .VacancyEntities
+            .AsNoTracking()
+            .Where(v => v.Status != VacancyStatus.Archived && v.Status != VacancyStatus.Rejected)
+            .AsNoTracking();
+
         int count = await query.CountAsync(cancellationToken);
         var items = await query
             .OrderByDescending(v => v.ClosingDate)
