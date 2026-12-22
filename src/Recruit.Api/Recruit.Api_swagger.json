@@ -5588,17 +5588,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/PagedResponseOfVacancy"
+                  "$ref": "#/components/schemas/PagedResponseOfVacancySearchIndexResponse"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PagedResponseOfVacancy"
+                  "$ref": "#/components/schemas/PagedResponseOfVacancySearchIndexResponse"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PagedResponseOfVacancy"
+                  "$ref": "#/components/schemas/PagedResponseOfVacancySearchIndexResponse"
                 }
               }
             }
@@ -8601,6 +8601,25 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Vacancy"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "PagedResponseOfVacancySearchIndexResponse": {
+        "required": [
+          "pageInfo",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "pageInfo": {
+            "$ref": "#/components/schemas/PageInfo"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VacancySearchIndexResponse"
             }
           }
         },
@@ -12103,6 +12122,161 @@
           "TrainingProviderDeliverCourse",
           "All"
         ]
+      },
+      "VacancySearchIndexResponse": {
+        "required": [
+          "vacancyReference",
+          "status",
+          "ownerType"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vacancyReference": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": "integer",
+            "format": "int64"
+          },
+          "accountId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": "integer",
+            "format": "int64"
+          },
+          "ukprn": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": "integer",
+            "format": "int64"
+          },
+          "accountLegalEntityId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": "integer",
+            "format": "int64"
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "employerName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/VacancyStatus"
+          },
+          "ownerType": {
+            "$ref": "#/components/schemas/OwnerType"
+          },
+          "closureReason": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ClosureReason"
+              }
+            ]
+          },
+          "employerNameOption": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/EmployerNameOption"
+              }
+            ]
+          },
+          "employerLocationOption": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AvailableWhere"
+              }
+            ]
+          },
+          "employerLocations": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Address"
+            }
+          },
+          "createdDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastUpdatedDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "closedDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "deletedDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "liveDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "startDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "closingDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "archivedDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "submittedDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
       },
       "VacancySortColumn": {
         "enum": [

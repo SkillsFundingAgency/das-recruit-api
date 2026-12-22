@@ -85,7 +85,7 @@ public class VacancyController : Controller
     }
 
     [HttpGet, Route("")]
-    [ProducesResponseType(typeof(PagedResponse<Vacancy>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(PagedResponse<VacancySearchIndexResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IResult> GetMany(
         [FromServices] IVacancyRepository repository,
@@ -97,12 +97,7 @@ public class VacancyController : Controller
 
         var vacancies = await repository.GetMany(page, pageSize, cancellationToken);
 
-        return TypedResults.Ok(vacancies.ToPagedResponse(x =>
-        {
-            var response = x.ToGetResponse();
-            response.AddWageData();
-            return response;
-        }));
+        return TypedResults.Ok(vacancies.ToPagedResponse(x => x.ToGetResponse()));
     }
 
     [HttpGet, Route("{vacancyReference:long}/closed")]

@@ -18,7 +18,7 @@ internal class WhenGettingManyVacancies
         [Greedy] VacancyController sut,
         CancellationToken token)
     {
-        var paginated = new PaginatedList<VacancyEntity>([], 0, 1, 500);
+        var paginated = new PaginatedList<VacancyShortEntity>([], 0, 1, 500);
         repository.Setup(x => x.GetMany(1, 500, token)).ReturnsAsync(paginated);
 
         var result = await sut.GetMany(repository.Object, new PagingParams(), token);

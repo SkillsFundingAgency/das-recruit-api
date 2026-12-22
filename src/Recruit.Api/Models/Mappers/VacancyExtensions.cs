@@ -8,6 +8,35 @@ namespace SFA.DAS.Recruit.Api.Models.Mappers;
 
 public static class VacancyExtensions
 {
+    public static VacancySearchIndexResponse ToGetResponse(this VacancyShortEntity entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+
+        return new VacancySearchIndexResponse
+        {
+            Id = entity.Id,
+            VacancyReference = entity.VacancyReference,
+            AccountId = entity.AccountId,
+            AccountLegalEntityId = entity.AccountLegalEntityId,
+            Title = entity.Title,
+            EmployerName = entity.EmployerName,
+            Status = entity.Status,
+            OwnerType = entity.OwnerType,
+            ClosureReason = entity.ClosureReason,
+            EmployerNameOption = entity.EmployerNameOption,
+            EmployerLocationOption = entity.EmployerLocationOption,
+            CreatedDate = entity.CreatedDate,
+            LastUpdatedDate = entity.LastUpdatedDate,
+            ClosedDate = entity.ClosedDate,
+            DeletedDate = entity.DeletedDate,
+            LiveDate = entity.LiveDate,
+            StartDate = entity.StartDate,
+            ClosingDate = entity.ClosingDate,
+            ArchivedDate = entity.ArchivedDate,
+            SubmittedDate = entity.SubmittedDate
+        };
+    }
+
     public static VacancyEntity ToDomain(this PostVacancyRequest request)
     {
         return new VacancyEntity {

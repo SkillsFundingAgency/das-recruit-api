@@ -29,7 +29,7 @@ public interface IVacancyRepository : IReadRepository<VacancyEntity, Guid>, IWri
     Task<VacancyEntity?> GetOneByVacancyReferenceAsync(long vacancyReference, CancellationToken cancellationToken);
     Task<VacancyEntity?> GetOneLiveVacancyByVacancyReferenceAsync(VacancyReference vacancyReference, CancellationToken cancellationToken);
     Task<PaginatedList<VacancyEntity>> GetManyLiveVacancies(int page, int pageSize, DateTime? closingDate, CancellationToken cancellationToken = default);
-    Task<PaginatedList<VacancyEntity>> GetMany(int page, int pageSize, CancellationToken cancellationToken = default);
+    Task<PaginatedList<VacancyShortEntity>> GetMany(int page, int pageSize, CancellationToken cancellationToken = default);
     Task<List<VacancyTransferSummaryEntity>> GetAllTransferInfoByAccountId(long accountId, CancellationToken cancellationToken);
     Task<List<VacancyTransferSummaryEntity>> GetAllTransferInfoByUkprn(int ukprn, CancellationToken cancellationToken);
     Task<VacancyEntity?> GetOneClosedVacancyByVacancyReference(VacancyReference vacancyReference, CancellationToken cancellationToken);
@@ -245,26 +245,50 @@ public class VacancyRepository(IRecruitDataContext dataContext) : IVacancyReposi
         return new PaginatedList<VacancyEntity>(items, count, page, pageSize);
     }
 
-    public async Task<PaginatedList<VacancyEntity>> GetMany(int page = 1, int pageSize = 500, CancellationToken cancellationToken = default)
+    public async Task<PaginatedList<VacancyShortEntity>> GetMany(int page = 1, int pageSize = 500, CancellationToken cancellationToken = default)
     {
         page = Math.Max(page, 1);
         pageSize = Math.Max(pageSize, 1);
 
         int skip = (page - 1) * pageSize;
 
-        IQueryable<VacancyEntity> query = dataContext
+        var query = dataContext
             .VacancyEntities
             .AsNoTracking()
-            .Where(v => v.Status != VacancyStatus.Archived && v.Status != VacancyStatus.Rejected)
-            .AsNoTracking();
+            .Where(v => v.Status != VacancyStatus.Archived && v.Status != VacancyStatus.Rejected);
 
         int count = await query.CountAsync(cancellationToken);
         var items = await query
             .OrderByDescending(v => v.ClosingDate)
             .Skip(skip)
-            .Take(pageSize).ToListAsync(cancellationToken);
+            .Take(pageSize)
+            .Select(v => new VacancyShortEntity
+            {
+                Id = v.Id,
+                VacancyReference = v.VacancyReference!.Value,
+                AccountId = v.AccountId ?? 0,
+                Ukprn = v.Ukprn ?? 0,
+                AccountLegalEntityId = v.AccountLegalEntityId ?? 0,
+                Title = v.Title,
+                EmployerName = v.EmployerName,
+                Status = v.Status,
+                OwnerType = v.OwnerType!.Value,
+                ClosureReason = v.ClosureReason,
+                EmployerNameOption = v.EmployerNameOption,
+                EmployerLocationOption = v.EmployerLocationOption,
+                CreatedDate = v.CreatedDate,
+                LastUpdatedDate = v.LastUpdatedDate,
+                ClosedDate = v.ClosedDate,
+                DeletedDate = v.DeletedDate,
+                LiveDate = v.LiveDate,
+                StartDate = v.StartDate,
+                ClosingDate = v.ClosingDate,
+                ArchivedDate = v.ArchivedDate,
+                SubmittedDate = v.SubmittedDate
+            })
+            .ToListAsync(cancellationToken);
 
-        return new PaginatedList<VacancyEntity>(items, count, page, pageSize);
+        return new PaginatedList<VacancyShortEntity>(items, count, page, pageSize);
     }
 
     public async Task<List<VacancyTransferSummaryEntity>> GetAllTransferInfoByAccountId(long accountId, CancellationToken cancellationToken)
