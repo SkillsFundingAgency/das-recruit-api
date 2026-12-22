@@ -24,6 +24,6 @@ internal class WhenGettingManyVacancies
         var result = await sut.GetMany(repository.Object, new PagingParams(), token);
 
         repository.Verify(x => x.GetMany(1, 500, token), Times.Once);
-        result.Should().BeOfType<Ok<PagedResponse<Vacancy>>>();
+        result.Should().BeOfType<Ok<PagedResponse<VacancySearchIndexResponse>>>();
     }
 }
