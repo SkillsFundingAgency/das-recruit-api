@@ -19,7 +19,6 @@ internal class WhenGettingManyVacancies
         {
             new() { VacancyReference = 101, Status = VacancyStatus.Live, OwnerType = OwnerType.Employer, Title = "Live vacancy" },
             new() { VacancyReference = 102, Status = VacancyStatus.Closed, OwnerType = OwnerType.Provider, Title = "Closed vacancy" },
-            new() { Status = VacancyStatus.Archived },
             new() { Status = VacancyStatus.Rejected }
         };
         context.Setup(x => x.VacancyEntities).ReturnsDbSet(data);

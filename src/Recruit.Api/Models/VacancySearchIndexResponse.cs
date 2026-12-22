@@ -5,7 +5,7 @@ namespace SFA.DAS.Recruit.Api.Models;
 public sealed record VacancySearchIndexResponse
 {
     public Guid Id { get; set; }
-    public required long VacancyReference { get; set; }
+    public long? VacancyReference { get; set; }
     public long AccountId { get; set; }
     public long Ukprn { get; set; }
     public long AccountLegalEntityId { get; set; }

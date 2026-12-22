@@ -255,7 +255,7 @@ public class VacancyRepository(IRecruitDataContext dataContext) : IVacancyReposi
         var query = dataContext
             .VacancyEntities
             .AsNoTracking()
-            .Where(v => v.Status != VacancyStatus.Archived && v.Status != VacancyStatus.Rejected);
+            .Where(v => v.Status != VacancyStatus.Rejected);
 
         int count = await query.CountAsync(cancellationToken);
         var items = await query

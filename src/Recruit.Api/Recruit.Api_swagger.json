@@ -12125,7 +12125,6 @@
       },
       "VacancySearchIndexResponse": {
         "required": [
-          "vacancyReference",
           "status",
           "ownerType"
         ],
@@ -12137,7 +12136,10 @@
           },
           "vacancyReference": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": "integer",
+            "type": [
+              "null",
+              "integer"
+            ],
             "format": "int64"
           },
           "accountId": {

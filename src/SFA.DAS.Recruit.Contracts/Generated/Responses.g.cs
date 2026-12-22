@@ -4199,8 +4199,9 @@ namespace SFA.DAS.Recruit.Contracts.ApiResponses
         public System.Guid Id { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("vacancyReference")]
-        [Newtonsoft.Json.JsonProperty("vacancyReference", Required = Newtonsoft.Json.Required.Always)]
-        public long VacancyReference { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        [Newtonsoft.Json.JsonProperty("vacancyReference", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public long? VacancyReference { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("accountId")]
         [Newtonsoft.Json.JsonProperty("accountId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
