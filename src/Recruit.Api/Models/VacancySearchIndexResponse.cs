@@ -13,11 +13,9 @@ public sealed record VacancySearchIndexResponse
     public string? EmployerName { get; set; }
     public required VacancyStatus Status { get; set; }
     public required OwnerType OwnerType { get; set; }
-
     public ClosureReason? ClosureReason { get; set; }
     public EmployerNameOption? EmployerNameOption { get; set; }
     public AvailableWhere? EmployerLocationOption { get; set; }
-    public List<Address>? EmployerLocations { get; set; }
     public DateTime? CreatedDate { get; set; }
     public DateTime? LastUpdatedDate { get; set; }
     public DateTime? ClosedDate { get; set; }
